@@ -79,6 +79,8 @@ pixel variance, so `m1` uses only part of the information in the images.
 # From Qinyu: New Section for my exploration:
 
 ```{r}
+pca = prcomp_irlba(allm$train$images*1.0, 5)  # needed to restore
+cl1 = kmeans(pca$x, 10)
 show_digit = function(v, main = "")
   image(1:28, 1:28, matrix(v, 28, 28)[, 28:1], col = gray.colors(256, 1, 0),
         axes = FALSE, xlab = "", ylab = "", main = main)
